@@ -3,151 +3,162 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Argent Dawn Reputation Calculator</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Argent Dawn Calculator</title>
 <style>
-:root{--gold:#d8b46a;--gold2:#f3d99b;--silver:#aebbc5;--border:#65502e}
+:root{--g:#d8b46a;--b:#65502e}
 *{box-sizing:border-box}
-body{margin:0;padding:28px 14px;color:#e4ded0;background:radial-gradient(ellipse at top,#303b43,#101317 65%);font-family:Georgia,serif}
-main{max-width:760px;margin:auto}
-header{text-align:center;padding:24px 12px;border:1px solid var(--border);background:linear-gradient(135deg,#252d32,#111519);box-shadow:0 0 25px #0009}
-h1{color:var(--gold2);font-size:clamp(23px,5vw,36px);text-shadow:0 2px 8px #000;margin:10px 0}
-.subtitle{color:var(--silver);font-style:italic}
-.emblem{font-size:38px;color:var(--gold)}
-.languages{display:flex;justify-content:center;gap:14px;margin:22px auto 4px;max-width:390px}
-.lang-btn{flex:1;padding:13px 10px;border:2px solid #66502e;background:#151b20;color:#ddd;cursor:pointer;font:bold 15px Georgia;border-radius:5px;transition:.2s}
-.lang-btn .flag{font-size:27px;display:block;margin-bottom:5px}
-.lang-btn.active{border-color:var(--gold2);background:linear-gradient(145deg,#594629,#302719);color:#fff0c9;box-shadow:0 0 12px #d8b46a55}
-.lang-btn:hover{filter:brightness(1.3)}
-.panel{background:linear-gradient(145deg,#252c30,#171b1f);border:1px solid var(--border);padding:20px;margin-top:16px;box-shadow:0 5px 16px #0007}
-h2{color:var(--gold);font-size:19px;border-bottom:1px solid #66502d;padding-bottom:10px;margin:0 0 17px}
-label{display:block;color:#c9c0ad;margin-bottom:7px}
-input,select{width:100%;padding:11px;background:#101418;border:1px solid #665638;color:#f1e7d0;font:16px Georgia;border-radius:3px}
-.field{margin-bottom:16px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.stone{border-left:3px solid var(--silver);padding-left:12px}
-.stone.gold{border-color:var(--gold)}
-.stone.red{border-color:#a66a60}
-.check{display:flex;gap:10px;align-items:center;margin:12px 0}
-.check input{width:auto;accent-color:var(--gold)}
-.result{text-align:center;padding:15px;background:#11171a;border:1px solid #65502e}
-.rank{font-size:29px;color:var(--gold2);margin:7px}
-.big{font-size:24px;color:white}
-.bar{height:17px;background:#080b0d;border:1px solid #79633d;margin:16px 0}
-.fill{height:100%;width:0%;background:linear-gradient(90deg,#466e49,#8dbb69);transition:width .2s}
-table{width:100%;border-collapse:collapse}
-td{padding:9px 3px;border-bottom:1px solid #ffffff15}
-td:last-child{text-align:right;color:var(--gold2)}
-.total{font-weight:bold;font-size:17px}
-.copy-btn{width:100%;padding:13px;margin-top:12px;background:linear-gradient(#806332,#4a3921);border:1px solid var(--gold);color:#fff0c9;font:bold 16px Georgia;cursor:pointer}
-.copy-btn:hover{filter:brightness(1.2)}
-.note{font-size:13px;color:#a9a394;line-height:1.6}
-.summary{margin-top:17px;padding:15px;background:#11171a;border:1px solid #65502e;line-height:1.8}
-.summary h3{color:var(--gold2);margin:0 0 10px}
+body{margin:0;padding:20px 12px;background:radial-gradient(ellipse at top,#303b43,#101317 70%);color:#e4ded0;font:15px Georgia,serif}
+main{max-width:680px;margin:auto}
+header,.panel{background:linear-gradient(145deg,#252c30,#171b1f);border:1px solid var(--b);padding:17px;margin-bottom:14px}
+header{text-align:center}
+h1{color:#f3d99b;margin:8px;font-size:30px}
+h2{font-size:18px;color:var(--g);border-bottom:1px solid var(--b);padding-bottom:9px;margin:0 0 15px}
+.subtitle{color:#aebbc5;font-style:italic}
+
+/* LANGUAGE SWITCH */
+.language-switch{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:300px;margin:18px auto 0}
+.language-btn{width:100%;height:44px;margin:0;padding:0 8px;box-sizing:border-box;border:2px solid var(--b);border-radius:4px;background:#151b20;color:#ddd;font:15px Georgia,serif;font-weight:normal;cursor:pointer;transform:none;transition:background-color .2s,border-color .2s,color .2s}
+.language-btn.selected{background:#493a25;border-color:var(--g);color:#fff0c9;box-shadow:inset 0 0 12px #d8b46a22}
+.language-btn:focus{outline:none}
+.language-btn:focus-visible{outline:2px solid var(--g);outline-offset:3px}
+
+label{display:block;color:#c9c0ad;margin-bottom:6px}
+input[type=number],select{width:100%;padding:10px;background:#101418;color:#f1e7d0;border:1px solid #665638;border-radius:3px;font:inherit}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.field{margin-bottom:13px}
+.note{font-size:12px;color:#a9a394;margin-top:5px}
+.bonus{padding:11px;background:#11171a;border:1px solid var(--b);margin-top:9px;border-radius:4px}
+.hidden{display:none!important}
+.human{display:flex;align-items:center;gap:10px;padding:10px;border:2px solid var(--b);border-radius:4px;cursor:pointer;margin:0}
+.human:has(input:checked){border-color:var(--g);background:#42351f}
+.human input{width:20px;height:20px;accent-color:var(--g)}
+.human small{display:block;color:var(--g);margin-top:4px}
+.active{display:flex;justify-content:space-between;margin-top:12px;padding:10px;background:#101418;border:1px solid var(--b)}
+.active strong{color:#f3d99b;font-size:20px}
+.stone{border-left:3px solid #aebbc5;padding-left:10px}
+.gold{border-color:var(--g)}
+.red{border-color:#a66a60}
+.check{display:flex;align-items:center;gap:9px;margin-top:10px}
+.check input{accent-color:var(--g)}
+.result{text-align:center;background:#101418;border:1px solid var(--b);padding:15px}
+.rank{font-size:27px;color:#f3d99b;margin:8px}
+.big{font-size:22px}
+.bar{height:15px;background:#080b0d;border:1px solid var(--b);margin:14px 0}
+.fill{height:100%;background:linear-gradient(90deg,#466e49,#8dbb69);width:0}
+table{width:100%;border-collapse:collapse;margin-top:12px}
+td{padding:8px 2px;border-bottom:1px solid #ffffff15}
+td:last-child{text-align:right;color:#f3d99b}
+.total{font-weight:bold}
+.summary{background:#101418;border:1px solid var(--b);padding:13px;margin-top:14px;line-height:1.7}
+.summary h3{color:#f3d99b;margin:0 0 8px}
 .summary strong{color:#f3d99b}
-footer{text-align:center;color:#8f918f;padding:22px;font-size:12px}
-@media(max-width:480px){.grid{grid-template-columns:1fr}.panel{padding:15px}}
+.copy{width:100%;padding:12px;margin-top:12px;background:linear-gradient(#806332,#4a3921);border:1px solid var(--g);color:#fff0c9;cursor:pointer;font-weight:bold}
+footer{text-align:center;color:#8f918f;font-size:12px;padding:15px}
+@media(max-width:440px){.grid{grid-template-columns:1fr}header,.panel{padding:13px}}
 </style>
 </head>
 <body>
 <main>
 <header>
-<div class="emblem">✥</div>
+<div style="font-size:34px;color:var(--g)">✥</div>
 <h1>ARGENT DAWN</h1>
-<div class="subtitle" data-i18n="subtitle">Reputation Calculator</div>
-<div class="subtitle">For Azeroth • Classic / Forever</div>
-<div class="languages">
-<button class="lang-btn active" id="engBtn" onclick="setLanguage('en')"><span class="flag">🇬🇧</span>ENGLISH</button>
-<button class="lang-btn" id="fraBtn" onclick="setLanguage('fr')"><span class="flag">🇫🇷</span>FRANÇAIS</button>
+<div class="subtitle" data-t="subtitle">Reputation Calculator</div>
+<div class="language-switch">
+<button id="enBtn" class="language-btn selected" type="button" onclick="setLanguage('en')">🇬🇧 ENG</button>
+<button id="frBtn" class="language-btn" type="button" onclick="setLanguage('fr')">🇫🇷 FRA</button>
 </div>
 </header>
 
 <section class="panel">
-<h2 data-i18n="currentTitle">⚔ Current Reputation</h2>
+<h2 data-t="current">⚔ Current Reputation</h2>
 <div class="grid">
-<div class="field">
-<label data-i18n="rankLabel">Current Rank</label>
+<div><label data-t="rank">Current Rank</label>
 <select id="rank">
-<option value="Hated">Hated</option>
-<option value="Hostile">Hostile</option>
-<option value="Unfriendly">Unfriendly</option>
-<option value="Neutral" selected>Neutral</option>
-<option value="Friendly">Friendly</option>
-<option value="Honored">Honored</option>
-<option value="Revered">Revered</option>
-<option value="Exalted">Exalted</option>
+<option>Hated</option><option>Hostile</option><option>Unfriendly</option>
+<option selected>Neutral</option><option>Friendly</option>
+<option>Honored</option><option>Revered</option><option>Exalted</option>
+</select></div>
+<div><label data-t="points">Points into rank</label>
+<input id="points" type="number" min="0" value="0"></div>
+</div>
+</section>
+
+<section class="panel">
+<h2 data-t="bonus">✨ Reputation Bonuses</h2>
+<div class="field"><label data-t="version">Game version</label>
+<select id="game">
+<option value="forever">WoW Forever</option>
+<option value="classic">WoW Classic Era</option>
+</select></div>
+
+<div id="forever" class="bonus">
+<label data-t="diplomat">Legacy Talent — Diplomat</label>
+<select id="diplomat">
+<option value="0">Rank 0 — +0%</option>
+<option value="1">Rank 1 — +2%</option>
+<option value="2">Rank 2 — +4%</option>
+<option value="3">Rank 3 — +6%</option>
+<option value="4">Rank 4 — +8%</option>
+<option value="5">Rank 5 — +10%</option>
 </select>
 </div>
-<div class="field">
-<label data-i18n="pointsLabel">Points into rank</label>
-<input id="current" type="number" min="0" value="0">
+
+<div id="classic" class="bonus hidden">
+<label class="human">
+<input type="checkbox" id="human">
+<span><b data-t="human">Human character — Diplomacy</b><small>+10%</small></span>
+</label>
 </div>
-</div>
+<div class="active"><span data-t="active">Active reputation bonus</span><strong id="bonusValue">+0%</strong></div>
 </section>
 
 <section class="panel">
-<h2 data-i18n="stonesTitle">☠ Scourgestone Inventory</h2>
+<h2 data-t="stones">☠ Scourgestone Inventory</h2>
 <div class="grid">
 <div class="field stone">
-<label data-i18n="minionLabel">Minion's Scourgestones</label>
+<label data-t="minion">Minion's Scourgestones</label>
 <input id="minion" type="number" min="0" value="0">
-<div class="note" data-i18n="minionNote">20 stones = 1 turn-in</div>
+<div class="note" data-t="minionNote">20 stones = 1 turn-in</div>
 </div>
 <div class="field stone gold">
-<label data-i18n="invaderLabel">Invader's Scourgestones</label>
+<label data-t="invader">Invader's Scourgestones</label>
 <input id="invader" type="number" min="0" value="0">
-<div class="note" data-i18n="invaderNote">10 stones = 1 turn-in</div>
+<div class="note" data-t="invaderNote">10 stones = 1 turn-in</div>
 </div>
 <div class="field stone red">
-<label data-i18n="corruptorLabel">Corruptor's Scourgestones</label>
+<label data-t="corruptor">Corruptor's Scourgestones</label>
 <input id="corruptor" type="number" min="0" value="0">
-<div class="note" data-i18n="corruptorNote">1 stone = 1 turn-in</div>
+<div class="note" data-t="corruptorNote">1 stone = 1 turn-in</div>
 </div>
 <div class="field">
-<label data-i18n="tokensLabel">Existing Valor Tokens</label>
+<label data-t="tokens">Existing Valor Tokens</label>
 <input id="tokens" type="number" min="0" value="0">
-<div class="note" data-i18n="tokensNote">25 reputation per token</div>
+<div class="note" data-t="tokenNote">25 reputation per token</div>
 </div>
 </div>
-<label class="check"><input id="useTokens" type="checkbox" checked><span data-i18n="useTokens">Use all available Valor Tokens</span></label>
-<div class="note" data-i18n="saveTokensNote">Uncheck this to save all Valor Tokens for later.</div>
+<label class="check"><input id="useTokens" type="checkbox" checked>
+<span data-t="use">Use all available Valor Tokens</span></label>
 </section>
 
 <section class="panel">
-<h2 data-i18n="projectionTitle">🏆 Reputation Projection</h2>
+<h2 data-t="projection">🏆 Reputation Projection</h2>
 <div class="result">
-<div class="subtitle" data-i18n="projectedStanding">Your projected standing</div>
+<div class="subtitle" data-t="projected">Projected standing</div>
 <div class="rank" id="finalRank">Neutral</div>
 <div class="big" id="finalPoints">0 / 3,000</div>
 <div class="bar"><div class="fill" id="progress"></div></div>
-<div class="note" id="progressText">0% towards next rank</div>
+<div class="note" id="progressText">0%</div>
 </div>
-<table>
-<tr><td data-i18n="mTurn">Minion's turn-ins</td><td id="mTurn">0</td></tr>
-<tr><td data-i18n="iTurn">Invader's turn-ins</td><td id="iTurn">0</td></tr>
-<tr><td data-i18n="cTurn">Corruptor's turn-ins</td><td id="cTurn">0</td></tr>
-<tr><td data-i18n="totalTurn">Total turn-ins</td><td id="totalTurn">0</td></tr>
-<tr><td data-i18n="mLeft">Leftover Minion's stones</td><td id="mLeft">0</td></tr>
-<tr><td data-i18n="iLeft">Leftover Invader's stones</td><td id="iLeft">0</td></tr>
-<tr><td data-i18n="earned">Valor Tokens received</td><td id="earned">0</td></tr>
-<tr><td data-i18n="used">Valor Tokens used</td><td id="used">0</td></tr>
-<tr><td data-i18n="remaining">Valor Tokens remaining</td><td id="remaining">0</td></tr>
-<tr><td data-i18n="direct">Reputation from turn-ins</td><td id="direct">0</td></tr>
-<tr><td data-i18n="tokenRep">Reputation from tokens</td><td id="tokenRep">0</td></tr>
-<tr class="total"><td data-i18n="gained">Total reputation gained</td><td id="gained">0</td></tr>
-<tr class="total"><td data-i18n="exalted">Remaining to Exalted</td><td id="exalted">84,000</td></tr>
-</table>
-<div class="summary">
-<h3 data-i18n="summaryTitle">📜 Turn-in Summary</h3>
-<div id="summaryText"></div>
-</div>
-<button class="copy-btn" onclick="copyResult()" data-i18n="copyButton">📜 Copy Results</button>
+<table id="details"></table>
+<div class="summary"><h3 data-t="summary">📜 Turn-in Summary</h3><div id="summaryText"></div></div>
+<button class="copy" type="button" onclick="copyResult()" data-t="copy">📜 Copy Results</button>
 </section>
-
-<footer data-i18n="footer">Argent Dawn Reputation Calculator<br>A fan-made World of Warcraft community tool.</footer>
+<footer>Argent Dawn Reputation Calculator<br>Unofficial World of Warcraft community tool</footer>
 </main>
 
 <script>
+const $=id=>document.getElementById(id);
 const ranks=[
 ["Hated",0,36000],["Hostile",36000,3000],
 ["Unfriendly",39000,3000],["Neutral",42000,3000],
@@ -155,174 +166,133 @@ const ranks=[
 ["Revered",63000,21000],["Exalted",84000,0]
 ];
 
-const translations={
+const dict={
 en:{
-subtitle:"Reputation Calculator",currentTitle:"⚔ Current Reputation",
-rankLabel:"Current Rank",pointsLabel:"Points into rank",
-stonesTitle:"☠ Scourgestone Inventory",
-minionLabel:"Minion's Scourgestones",minionNote:"20 stones = 1 turn-in",
-invaderLabel:"Invader's Scourgestones",invaderNote:"10 stones = 1 turn-in",
-corruptorLabel:"Corruptor's Scourgestones",corruptorNote:"1 stone = 1 turn-in",
-tokensLabel:"Existing Valor Tokens",tokensNote:"25 reputation per token",
-useTokens:"Use all available Valor Tokens",
-saveTokensNote:"Uncheck this to save all Valor Tokens for later.",
-projectionTitle:"🏆 Reputation Projection",projectedStanding:"Your projected standing",
-mTurn:"Minion's turn-ins",iTurn:"Invader's turn-ins",cTurn:"Corruptor's turn-ins",
-totalTurn:"Total turn-ins",mLeft:"Leftover Minion's stones",iLeft:"Leftover Invader's stones",
-earned:"Valor Tokens received",used:"Valor Tokens used",remaining:"Valor Tokens remaining",
-direct:"Reputation from turn-ins",tokenRep:"Reputation from tokens",
-gained:"Total reputation gained",exalted:"Remaining to Exalted",
-summaryTitle:"📜 Turn-in Summary",copyButton:"📜 Copy Results",
-footer:"Argent Dawn Reputation Calculator<br>A fan-made World of Warcraft community tool.",
-can:"You can complete",turn:"Scourgestone turn-ins",gain:"reputation directly.",
-left:"Remaining unused stones:",ml:"Minion's Scourgestones",
-il:"Invader's Scourgestones",cl:"Corruptor's Scourgestones",
-req:"required per turn-in",receive:"You will receive",tokens:"Valor Tokens",
-from:"from your turn-ins, and have",remainingText:"Valor Tokens remaining",
-after:"after the calculation.",final:"Your final reputation will be",
-towards:"towards",reached:"Exalted reached!",maximum:"Maximum reputation",
-copied:"Results copied!",error:"Unable to copy results.",
-start:"Starting reputation",total:"Total reputation gained",
-standing:"Final standing",toExalted:"Remaining to Exalted",
-unused:"UNUSED STONES",minion:"Minion's",invader:"Invader's",
-corruptor:"Corruptor's",tokenLeft:"Valor Tokens remaining",
-names:["Hated","Hostile","Unfriendly","Neutral","Friendly","Honored","Revered","Exalted"]
+subtitle:"Reputation Calculator",current:"⚔ Current Reputation",rank:"Current Rank",points:"Points into rank",
+bonus:"✨ Reputation Bonuses",version:"Game version",diplomat:"Legacy Talent — Diplomat",
+human:"Human character — Diplomacy",active:"Active reputation bonus",
+stones:"☠ Scourgestone Inventory",minion:"Minion's Scourgestones",
+invader:"Invader's Scourgestones",corruptor:"Corruptor's Scourgestones",
+tokens:"Existing Valor Tokens",minionNote:"20 stones = 1 turn-in",
+invaderNote:"10 stones = 1 turn-in",corruptorNote:"1 stone = 1 turn-in",
+tokenNote:"25 reputation per token",use:"Use all available Valor Tokens",
+projection:"🏆 Reputation Projection",projected:"Projected standing",
+summary:"📜 Turn-in Summary",copy:"📜 Copy Results",
+rows:["Minion's turn-ins","Invader's turn-ins","Corruptor's turn-ins","Total turn-ins","Unused Minion's stones","Unused Invader's stones","Valor Tokens received","Valor Tokens used","Valor Tokens remaining","Base reputation from turn-ins","Base reputation from tokens","Bonus reputation","Total reputation gained","Remaining to Exalted"],
+can:"You can complete",turn:"turn-ins",left:"Unused stones",receive:"Valor Tokens received",
+remaining:"Valor Tokens remaining",final:"Final reputation",towards:"towards",reached:"Exalted reached!",
+gain:"reputation before bonus.",extra:"additional reputation from bonus.",
+copied:"Results copied!",names:["Hated","Hostile","Unfriendly","Neutral","Friendly","Honored","Revered","Exalted"],
+minionShort:"Minion's",invaderShort:"Invader's",corruptorShort:"Corruptor's"
 },
 fr:{
-subtitle:"Calculateur de réputation",currentTitle:"⚔ Réputation actuelle",
-rankLabel:"Palier de réputation",pointsLabel:"Points dans ce palier",
-stonesTitle:"☠ Inventaire des pierres du Fléau",
-minionLabel:"Pierres du Fléau de serviteur",minionNote:"20 pierres = 1 échange",
-invaderLabel:"Pierres du Fléau d'envahisseur",invaderNote:"10 pierres = 1 échange",
-corruptorLabel:"Pierres du Fléau de corrupteur",corruptorNote:"1 pierre = 1 échange",
-tokensLabel:"Marques de valeur disponibles",tokensNote:"25 points de réputation par marque",
-useTokens:"Utiliser toutes les marques de valeur disponibles",
-saveTokensNote:"Décochez cette case pour conserver vos marques de valeur.",
-projectionTitle:"🏆 Projection de réputation",projectedStanding:"Votre réputation après les échanges",
-mTurn:"Échanges de pierres de serviteur",iTurn:"Échanges de pierres d'envahisseur",
-cTurn:"Échanges de pierres de corrupteur",totalTurn:"Nombre total d'échanges",
-mLeft:"Pierres de serviteur restantes",iLeft:"Pierres d'envahisseur restantes",
-earned:"Marques de valeur obtenues",used:"Marques de valeur utilisées",
-remaining:"Marques de valeur restantes",direct:"Réputation obtenue avec les échanges",
-tokenRep:"Réputation obtenue avec les marques",gained:"Réputation totale gagnée",
-exalted:"Points restants avant Exalté",summaryTitle:"📜 Résumé des échanges",
-copyButton:"📜 Copier les résultats",
-footer:"Calculateur de réputation de l'Aube d'argent<br>Outil communautaire non officiel pour World of Warcraft.",
-can:"Vous pouvez effectuer",turn:"échanges de pierres du Fléau",gain:"points de réputation directement.",
-left:"Pierres restantes inutilisées :",ml:"Pierres du Fléau de serviteur",
-il:"Pierres du Fléau d'envahisseur",cl:"Pierres du Fléau de corrupteur",
-req:"nécessaires par échange",receive:"Vous recevrez",tokens:"marques de valeur",
-from:"grâce à vos échanges. Il vous restera",remainingText:"marques de valeur",
-after:"après le calcul.",final:"Votre réputation finale sera",
-towards:"vers",reached:"Vous avez atteint Exalté !",maximum:"Réputation maximale",
-copied:"Résultats copiés !",error:"Impossible de copier les résultats.",
-start:"Réputation de départ",total:"Réputation totale gagnée",
-standing:"Réputation finale",toExalted:"Points restants avant Exalté",
-unused:"PIERRES INUTILISÉES",minion:"Serviteur",invader:"Envahisseur",
-corruptor:"Corrupteur",tokenLeft:"Marques de valeur restantes",
-names:["Détesté","Hostile","Inamical","Neutre","Amical","Honoré","Révéré","Exalté"]
+subtitle:"Calculateur de réputation",current:"⚔ Réputation actuelle",rank:"Palier actuel",points:"Points dans le palier",
+bonus:"✨ Bonus de réputation",version:"Version du jeu",diplomat:"Talent hérité — Diplomat",
+human:"Personnage humain — Diplomatie",active:"Bonus de réputation actif",
+stones:"☠ Inventaire des pierres du Fléau",minion:"Pierres du Fléau de serviteur",
+invader:"Pierres du Fléau d'envahisseur",corruptor:"Pierres du Fléau de corrupteur",
+tokens:"Marques de valeur disponibles",minionNote:"20 pierres = 1 échange",
+invaderNote:"10 pierres = 1 échange",corruptorNote:"1 pierre = 1 échange",
+tokenNote:"25 points par marque",use:"Utiliser toutes les marques disponibles",
+projection:"🏆 Projection de réputation",projected:"Réputation estimée",
+summary:"📜 Résumé des échanges",copy:"📜 Copier les résultats",
+rows:["Échanges de serviteur","Échanges d'envahisseur","Échanges de corrupteur","Total des échanges","Pierres de serviteur inutilisées","Pierres d'envahisseur inutilisées","Marques obtenues","Marques utilisées","Marques restantes","Réputation de base des échanges","Réputation de base des marques","Bonus de réputation","Réputation totale gagnée","Points restants avant Exalté"],
+can:"Vous pouvez effectuer",turn:"échanges",left:"Pierres inutilisées",receive:"Marques de valeur obtenues",
+remaining:"Marques de valeur restantes",final:"Réputation finale",towards:"vers",reached:"Exalté atteint !",
+gain:"points avant bonus.",extra:"points supplémentaires grâce au bonus.",
+copied:"Résultats copiés!",names:["Détesté","Hostile","Inamical","Neutre","Amical","Honoré","Révéré","Exalté"],
+minionShort:"Serviteur",invaderShort:"Envahisseur",corruptorShort:"Corrupteur"
 }
 };
 
-let language="en";
-const el=id=>document.getElementById(id);
-const number=id=>Math.max(0,Math.floor(Number(el(id).value)||0));
-const fmt=n=>n.toLocaleString(language==="fr"?"fr-FR":"en-US");
+let language="en",lastResult="";
+const n=id=>Math.max(0,Math.floor(Number($(id).value)||0));
+const fmt=x=>x.toLocaleString(language==="fr"?"fr-FR":"en-US");
+const t=()=>dict[language];
 
-function setLanguage(lang){
-language=lang;
-const t=translations[lang];
-document.documentElement.lang=lang;
-document.title=lang==="fr"?"Calculateur de réputation - Aube d'argent":"Argent Dawn Reputation Calculator";
-document.querySelectorAll("[data-i18n]").forEach(node=>{
-const key=node.dataset.i18n;
-if(t[key]!==undefined)node.innerHTML=t[key];
-});
-document.querySelectorAll("#rank option").forEach((option,index)=>{
-option.textContent=t.names[index];
-});
-el("engBtn").classList.toggle("active",lang==="en");
-el("fraBtn").classList.toggle("active",lang==="fr");
-el("engBtn").setAttribute("aria-pressed",lang==="en");
-el("fraBtn").setAttribute("aria-pressed",lang==="fr");
-calculate();
+function bonus(){
+return $("game").value==="forever"?n("diplomat")*.02:($("human").checked?.10:0);
 }
 
 function calculate(){
-const t=translations[language];
-const rank=el("rank").value;
-const selected=ranks.findIndex(r=>r[0]===rank);
-const base=ranks[selected][1];
-const points=Math.min(number("current"),ranks[selected][2]);
-const starting=Math.min(84000,base+points);
-const m=number("minion"),i=number("invader"),c=number("corruptor");
-const oldTokens=number("tokens");
-
+const r=ranks.findIndex(x=>x[0]===$("rank").value);
+const start=Math.min(84000,ranks[r][1]+Math.min(n("points"),ranks[r][2]));
+const m=n("minion"),i=n("invader"),c=n("corruptor"),old=n("tokens");
 const mt=Math.floor(m/20),it=Math.floor(i/10),ct=c;
-const turns=mt+it+ct;
-const earned=turns;
-const available=oldTokens+earned;
-const used=el("useTokens").checked?available:0;
-const direct=turns*25,tokenRep=used*25;
-const totalGain=direct+tokenRep;
-const finalTotal=Math.min(84000,starting+totalGain);
-const finalData=[...ranks].reverse().find(r=>finalTotal>=r[1]);
-const finalRank=finalData[0];
-const intoRank=finalTotal-finalData[1];
-const threshold=finalData[2];
-const percentage=threshold?intoRank/threshold*100:100;
-const rankIndex=ranks.findIndex(r=>r[0]===finalRank);
-const localizedRank=t.names[rankIndex];
-const nextRank=t.names[rankIndex+1];
+const turns=mt+it+ct,earned=turns,available=old+earned;
+const used=$("useTokens").checked?available:0;
+const direct=turns*25,tokenRep=used*25,baseGain=direct+tokenRep;
+const rate=bonus(),extra=Math.round(baseGain*rate),gain=baseGain+extra;
+const final=Math.min(84000,start+gain);
+const f=[...ranks].reverse().find(x=>final>=x[1]);
+const index=ranks.indexOf(f),into=final-f[1],threshold=f[2];
+const percent=threshold?into/threshold*100:100;
+const lang=t();
 
-const values={
-mTurn:mt,iTurn:it,cTurn:ct,totalTurn:turns,
-mLeft:m%20,iLeft:i%10,earned,used,remaining:available-used,
-direct,tokenRep,gained:totalGain,exalted:84000-finalTotal
-};
-Object.entries(values).forEach(([id,value])=>el(id).textContent=fmt(value));
+$("bonusValue").textContent="+"+(rate*100).toFixed(0)+"%";
+$("finalRank").textContent=lang.names[index];
+$("finalPoints").textContent=threshold?`${fmt(into)} / ${fmt(threshold)}`:"84,000";
+$("progress").style.width=percent+"%";
+$("progressText").textContent=threshold?`${percent.toFixed(1)}% ${lang.towards} ${lang.names[index+1]}`:lang.reached;
 
-el("finalRank").textContent=localizedRank;
-el("finalPoints").textContent=threshold?`${fmt(intoRank)} / ${fmt(threshold)}`:t.maximum;
-el("progress").style.width=percentage+"%";
-el("progressText").textContent=threshold?`${percentage.toFixed(1)}% ${t.towards} ${nextRank}`:t.reached;
+const values=[mt,it,ct,turns,m%20,i%10,earned,used,available-used,direct,tokenRep,extra,gain,84000-final];
+$("details").innerHTML=lang.rows.map((label,j)=>`<tr${j===12||j===13?' class="total"':''}><td>${label}</td><td>${fmt(values[j])}</td></tr>`).join("");
 
-el("summaryText").innerHTML=`
-${t.can} <strong>${fmt(turns)} ${t.turn}</strong>,
-<strong>${fmt(direct)} ${t.gain}</strong><br><br>
-<strong>${t.left}</strong><br>
-• ${fmt(m%20)} ${t.ml} (20 ${t.req})<br>
-• ${fmt(i%10)} ${t.il} (10 ${t.req})<br>
-• 0 ${t.cl} (1 ${t.req})<br><br>
-${t.receive} <strong>${fmt(earned)} ${t.tokens}</strong>
-${t.from} <strong>${fmt(available-used)} ${t.remainingText}</strong>
-${t.after}<br><br>
-${t.final} <strong>${localizedRank} — ${fmt(intoRank)} points</strong>.`;
+$("summaryText").innerHTML=`
+${lang.can} <b>${fmt(turns)} ${lang.turn}</b>.<br>
+${fmt(baseGain)} ${lang.gain}<br>
+${fmt(extra)} ${lang.extra}<br><br>
+<b>${lang.left}:</b><br>
+• ${fmt(m%20)} ${lang.minionShort}<br>
+• ${fmt(i%10)} ${lang.invaderShort}<br>
+• 0 ${lang.corruptorShort}<br><br>
+${lang.receive}: <b>${fmt(earned)}</b>.<br>
+${lang.remaining}: <b>${fmt(available-used)}</b>.<br><br>
+${lang.final}: <b>${lang.names[index]} — ${fmt(into)} points</b>.`;
 
-return `${language==="fr"?"RÉPUTATION DE L'AUBE D'ARGENT":"ARGENT DAWN REPUTATION"}
-${t.start}: ${localizedRank} (${fmt(points)} points)
-${t.total}: ${fmt(totalGain)}
-${t.standing}: ${localizedRank} (${fmt(intoRank)} points)
-${t.toExalted}: ${fmt(84000-finalTotal)}
+lastResult=`ARGENT DAWN REPUTATION
+Starting reputation: ${$("rank").value} (${fmt(n("points"))})
+Game: ${$("game").value}
+Bonus: +${rate*100}%
+Turn-ins: ${turns}
+Base reputation: ${baseGain}
+Bonus reputation: ${extra}
+Total gained: ${gain}
+Final standing: ${lang.names[index]} (${fmt(into)})
+Remaining to Exalted: ${fmt(84000-final)}
+Unused stones: Minion ${m%20}, Invader ${i%10}, Corruptor 0
+Valor Tokens remaining: ${available-used}`;
+}
 
-${t.unused}
-${t.minion}: ${fmt(m%20)}
-${t.invader}: ${fmt(i%10)}
-${t.corruptor}: 0
+function setLanguage(lang){
+language=lang;
+document.documentElement.lang=lang;
+document.querySelectorAll("[data-t]").forEach(x=>x.textContent=t()[x.dataset.t]);
+$("enBtn").classList.toggle("selected",lang==="en");
+$("frBtn").classList.toggle("selected",lang==="fr");
+$("enBtn").setAttribute("aria-pressed",lang==="en");
+$("frBtn").setAttribute("aria-pressed",lang==="fr");
+[...$("rank").options].forEach((x,i)=>x.textContent=t().names[i]);
+calculate();
+}
 
-${t.tokenLeft}: ${fmt(available-used)}`;
+function gameChange(){
+const classic=$("game").value==="classic";
+$("forever").classList.toggle("hidden",classic);
+$("classic").classList.toggle("hidden",!classic);
+calculate();
 }
 
 function copyResult(){
-navigator.clipboard.writeText(calculate())
-.then(()=>alert(translations[language].copied))
-.catch(()=>alert(translations[language].error));
+navigator.clipboard.writeText(lastResult).then(()=>alert(t().copied)).catch(()=>alert("Copy failed"));
 }
 
-["rank","current","minion","invader","corruptor","tokens","useTokens"].forEach(id=>{
-el(id).addEventListener("input",calculate);
-el(id).addEventListener("change",calculate);
+$("game").addEventListener("change",gameChange);
+["rank","points","diplomat","human","minion","invader","corruptor","tokens","useTokens"].forEach(id=>{
+$(id).addEventListener("input",calculate);
+$(id).addEventListener("change",calculate);
 });
+
 setLanguage("en");
 </script>
 </body>
